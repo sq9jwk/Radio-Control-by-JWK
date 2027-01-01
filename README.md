@@ -1,12 +1,12 @@
 # Radio-Control-By-JWK
 
-Sterowanie radiami **Yaesu** i **Icom** z komputera: przez USB na miejscu albo przez sieć (VPN) z drugiego komputera i z przeglądarki. Od 1 do 3 radiów w jednym oknie, wbudowane FT8/FT4, dekoder CW, SSTV i log łączności. Interfejs po polsku. Windows, Linux i Raspberry Pi.
+Sterowanie radiami **Yaesu**, **Icom** i **Xiegu** z komputera: przez USB na miejscu albo przez sieć (VPN) z drugiego komputera i z przeglądarki. Od 1 do 3 radiów w jednym oknie, wbudowane FT8/FT4, dekoder CW, odbiór RTTY, SSTV, poczta Winlink i log łączności. Interfejs po polsku. Windows, Linux i Raspberry Pi.
 
 **[⬇ Pobierz najnowszą wersję](https://github.com/sq9jwk/Radio-Control-by-JWK/releases/latest)**
 
 ![Dwa radia w jednym oknie: FTDX10 z wodospadem i FT-991](screeny/panel.png)
 
-<sub>Zrzuty pochodzą z programu pracującego na symulatorze radia, z przykładowymi danymi. Sygnały na zrzutach FT8, CW i SSTV są testowe, podane z zewnątrz: sam symulator nie nadaje stacji, więc te okna będą w nim puste.</sub>
+<sub>Zrzuty pochodzą z programu pracującego na symulatorze radia, z przykładowymi danymi. Stacje, wiadomości i widmo dźwięku na zrzutach są testowe, podane z zewnątrz: sam symulator nie nadaje stacji, więc okna FT8, CW, RTTY i SSTV będą w nim puste.</sub>
 
 ## Spis treści
 
@@ -14,6 +14,7 @@ Sterowanie radiami **Yaesu** i **Icom** z komputera: przez USB na miejscu albo p
 - [Tryby pracy: OFFLINE i ONLINE](#tryby-pracy-offline-i-online)
 - [Instalacja i pierwsze uruchomienie](#instalacja-i-pierwsze-uruchomienie)
 - [Obsługiwane radia](#obsługiwane-radia)
+- [Coś nie działa?](#coś-nie-działa)
 - [Bezpieczeństwo nadawania](#bezpieczeństwo-nadawania)
 - [Czego jeszcze nie sprawdzono](#czego-jeszcze-nie-sprawdzono)
 
@@ -26,14 +27,17 @@ Zakres funkcji zależy od radia: najwięcej mają FTDX10 i FT-991.
 - Częstotliwość na dużym wyświetlaczu (strojenie kółkiem myszy nad cyfrą, dwuklik = wpisanie), VFO A/B.
 - S-metr / moc, ALC i SWR.
 - Pasmo, emisja, moc, szerokość filtra, blokada szumów, NB, DNR, PTT.
-- Clarifier, shift przemiennika, tuner, kanały pamięci i skanowanie.
+- Tłumik, przedwzmacniacz i AGC (ATT, IPO/PRE, AGC) nad częstotliwością: Yaesu i Xiegu.
+- Clarifier, shift przemiennika, tuner, kanały pamięci i skanowanie, A ↔ B i A → B.
 - Odsłuch radia w głośnikach komputera i nadawanie z mikrofonu komputera (przez kartę USB radia).
 - Widmo audio z notchem i konturem przeciąganymi myszą, bandplan IARU.
 - Wodospad pasma w FTDX10 z klikaniem w sygnał. **Wymaga dodatkowej płytki ESP32-C3** podłączonej do gniazda ACC radia (nie jest częścią programu).
+- W radiach bez wodospadu kliknięcie w skalę częstotliwości lub bandplan przestraja radio.
+- Przy dwóch lub trzech radiach zakładki na górze okna przełączają widok.
 
 ### FT8 i FT4
 
-Własny dekoder i nadawanie, bez WSJT-X: wodospad, lista stacji z kolorami (woła mnie, nowa strefa, nowy kraj, już w logu), auto-sekwencja QSO, kontrola odchyłki zegara, import i eksport ADIF.
+Własny dekoder i nadawanie, bez WSJT-X: wodospad, lista stacji z kolorami (woła mnie, nowa strefa, nowy kraj, już w logu), auto-sekwencja QSO, kontrola odchyłki zegara, import i eksport ADIF. Stacji, która woła, można odpowiedzieć dwuklikiem w „Rozmowie ze mną”.
 
 ![Okno FT8 w trakcie nadawania](screeny/ft8.png)
 
@@ -43,15 +47,42 @@ Dekoder z siecią neuronową (działa lokalnie, bez internetu), do 8 stacji nara
 
 ![Okno CW z trzema stacjami](screeny/cw.png)
 
-### SSTV (tylko odbiór)
+### RTTY (na razie tylko odbiór)
 
-Martin, Scottie, Robot i PD. Tryb rozpoznaje się z nagłówka, program sam koryguje niedostrojenie i pochylenie obrazu, a obrazy zapisuje do PNG.
+Dekoder 45,45 Bd z przesuwem 170 Hz, widmo do strojenia kliknięciem, AFC i odwrócenie tonów (REV). Znak z tekstu jednym kliknięciem trafia do formularza łączności. Nadawać RTTY program jeszcze nie umie.
+
+![Okno RTTY z odebranym tekstem](screeny/rtty.png)
+
+### SSTV: odbiór i nadawanie
+
+**Odbiór:** Martin, Scottie, Robot i PD. Tryb rozpoznaje się z nagłówka, program sam koryguje niedostrojenie i pochylenie obrazu, a obrazy zapisuje do PNG.
 
 ![Odebrany obraz SSTV](screeny/sstv.png)
 
+**Nadawanie** (tylko przy radiu, jeszcze nie zdalnie): własne zdjęcie ze znakiem, lokatorem i raportem, szablony CQ / Raport / 73 / Własny, miniatura odebranego obrazu i podgląd tego, co poleci. Program sam przełącza radio na DATA i po obrazie wraca do poprzedniej emisji. Łączność zapisujesz do logu z tego samego okna, jako SSTV.
+
+![Zakładka nadawania SSTV z szablonem raportu](screeny/sstv-nadawanie.png)
+
+### Winlink: poczta przez internet i radio
+
+- **Przez internet** z serwerem Winlinka. Potrzebne jest konto i hasło Winlink.
+- **Przez radio** z bramką, także przez QO-100. Wymaga modemu **VARA HF** (na QO-100: **VARA SAT**) uruchomionego na komputerze przy radiu; jest to osobny program dla Windows. Katalog bramek pobiera się z internetu jednym przyciskiem.
+- **P2P**, wprost między dwiema stacjami, bez serwera i hasła.
+
+Przez serwer Winlinka polskie litery w treści tracą ogonki (ą → a, ł → l).
+
+![Okno Winlink ze skrzynką odbiorczą](screeny/winlink.png)
+
+**Winlink w programie działa dzięki pracy Martina Hebnesa Pedersena (LA5NTA):**
+
+- [Pat](https://getpat.io) ([kod źródłowy](https://github.com/la5nta/pat), licencja MIT): klient Winlink dołączony do programu bez zmian. To on wymienia pocztę z serwerem, bramką i drugą stacją.
+- [wl2k-go](https://github.com/la5nta/wl2k-go) (licencja MIT): z tego kodu pochodzi kompresja LZHUF (przeniesiona na Pythona), a protokół B2F w programie jest na nim wzorowany.
+
+Dziękujemy!
+
 ### Log łączności
 
-Jeden log ADIF dla FT8/FT4, CW i łączności wpisywanych ręcznie (SSB). Częstotliwość, pasmo, emisja i czas biorą się z radia. Pola SOTA, POTA, WWFF i inne. Opcjonalnie dane korespondenta z HamQTH (z własnym kluczem).
+Jeden log ADIF dla FT8/FT4, CW, RTTY, SSTV i łączności wpisywanych ręcznie (SSB). Częstotliwość, pasmo, emisja i czas biorą się z radia. Pola SOTA, POTA, WWFF i inne. Opcjonalnie dane korespondenta z HamQTH (z własnym kluczem).
 
 ![Formularz łączności pod panelem FT-991](screeny/log.png)
 
@@ -67,6 +98,7 @@ Graficzna edycja ustawień z menu radia (FTDX10, FT-991), z pięcioma zapisywany
 - **Nagrywanie** odbioru i własnego głosu do plików WAV.
 - **Kamery** USB i IP (RTSP, MJPEG) w osobnych oknach, np. podgląd anten.
 - **Kopia i przywracanie** wszystkich danych do pliku ZIP.
+- **Diagnostyka**: nagranie tego, co program i radio sobie wysłały, do zgłoszenia błędu ([jak to zrobić](#coś-nie-działa)).
 
 ## Tryby pracy: OFFLINE i ONLINE
 
@@ -97,7 +129,13 @@ flowchart LR
 | Kto liczy FT8/FT4 | ten komputer | serwer | serwer |
 | Dekoder CW | tak | tak | tak |
 | Nadawanie CW | tak | tak | nie |
+| ATT, IPO/PRE, AGC (Yaesu, Xiegu) | tak | tak | tak |
+| RTTY (odbiór) | tak | tak, dekoduje Twój komputer | nie |
 | SSTV (odbiór) | tak | tak | tak |
+| SSTV (nadawanie) | tak | nie | nie |
+| Winlink przez internet | tak | tak, z Twojego komputera | nie |
+| Winlink przez radio | tak | tak, VARA na komputerze przy radiu | nie |
+| Diagnostyka | tak | nie, nagraj przy radiu | nie |
 | Nagrywanie | tak | tak, na Twoim komputerze | nie |
 | EQ i edycja logu | tak | tak | nie |
 | Wodospad radia (FTDX10 + ESP32) | tak | tak, jeśli serwer udostępnia | tak, jeśli serwer udostępnia |
@@ -168,10 +206,12 @@ Serwer bez ekranu:
 
 ### Podłączenie radia
 
-1. Zainstaluj sterownik USB producenta radia (Yaesu: „Virtual COM Port Driver”).
+1. Zainstaluj sterownik USB radia (Yaesu: „Virtual COM Port Driver”).
 2. Ustaw w radiu prędkość CAT (np. 38400). W FT-991: menu **031** CAT RATE, **033** CAT RTS = DISABLE.
 3. W programie: ⚙ > Radio: wybierz model i port (w Yaesu to **Enhanced COM Port**) albo użyj „Wykryj radio”. Kliknij „Połącz”.
 4. Zamknij inne programy korzystające z tego portu (WSJT-X, Log4OM, flrig).
+
+**Xiegu:** X6100 i X6200 mają CAT na porcie **SERIAL-B** (19200 bd); model wybierz sam w ⚙ > Radio, bo mają ten sam adres co IC-705. G90: kabel CAT do gniazda na panelu przednim, 19200 bd, dźwięk przez zewnętrzną kartę i gniazdo ACC.
 
 Żeby FT-991 nadawał dźwięk z komputera, w menu ustaw źródło modulacji na **REAR** i port na **USB** (dla SSB menu 108 i 111, DATA 070 i 072, AM 045 i 048, FM 074 i 077).
 
@@ -185,9 +225,24 @@ Serwer bez ekranu:
 | Yaesu FTDX10 | **tak** |
 | Yaesu FTX-1 | **tak** |
 | Yaesu FT-891, FT-710, FTDX101D/MP | nie |
+| Xiegu X6100 | **częściowo**: odczyt z radia; ustawianie i PTT jeszcze nie |
+| Xiegu G90, X6200 | nie |
 | Icom IC-7300, IC-705, IC-7610, IC-9700 | nie |
 
-Radia niesprawdzone mają w programie dopisek „niesprawdzone na sprzęcie” i mniej funkcji (w Icomach nie ma m.in. pamięci, skanu, notcha i EQ). Zgłoszenia z prób są mile widziane.
+Radia niesprawdzone mają w programie dopisek „niesprawdzone na sprzęcie”. Icom i Xiegu mają mniej funkcji: nie ma m.in. pamięci, skanu, notcha i EQ, a Xiegu także clarifiera, szerokości filtra i nadawania CW (G90 ponadto VFO B, DNR i trybu DATA). Zgłoszenia z prób są mile widziane.
+
+## Coś nie działa?
+
+Program potrafi nagrać, co wysłał do radia i co radio odpowiedziało:
+
+1. Na komputerze, do którego radio jest podłączone kablem: **⚙ > Radio > „Diagnostyka”**.
+2. Napisz jednym zdaniem, co nie działa, i kliknij **● Nagrywaj**.
+3. Zamknij Ustawienia (okno diagnostyki zostaje), użyj funkcji, która nie działa, i kliknij **■ Zatrzymaj**.
+4. Zapisz plik i dołącz go do [zgłoszenia](https://github.com/sq9jwk/Radio-Control-by-JWK/issues).
+
+Zgłoszenia na GitHubie są publiczne, więc przed wysłaniem otwórz plik w Notatniku i przejrzyj go: mogą w nim być nazwy pamięci radia, tekst nadawany CW i nazwy Twoich urządzeń. Znaku, haseł i adresu serwera program tam nie dopisuje.
+
+Port interfejsu PTT albo klucza CW nie nadaje się do próby w „Diagnostyce”: może na chwilę włączyć nadawanie.
 
 ## Bezpieczeństwo nadawania
 
@@ -199,10 +254,14 @@ Radia niesprawdzone mają w programie dopisek „niesprawdzone na sprzęcie” i
 
 ## Czego jeszcze nie sprawdzono
 
-- Nadawanie CW przez keyer radia nie było sprawdzone na sprzęcie. Uwaga: nadpisuje **pamięć keyera nr 1**.
-- FT8/FT4: zgodność z WSJT-X i praca w eterze nie są sprawdzone.
-- Praca zdalna: okno serwera z prawdziwym radiem, klient z innego komputera, VPN i słabe łącze nie są sprawdzone (przy słabym łączu nadawanie FT8 może się wyłączać).
-- SSTV i dekoder CW były testowane na ograniczonej liczbie prawdziwych sygnałów.
+- **Przyciski ATT, IPO/PRE i AGC**: tylko w symulatorze, na żadnym radiu.
+- **RTTY**: dekoder sprawdzony na sygnale testowym i nagraniach z eteru, na radiu jeszcze nie.
+- **Nadawanie SSTV**: tylko w testach i symulatorze.
+- **Winlink**: na antenie sprawdzone tylko wysłanie wiadomości przez QO-100 (FTDX10, VARA SAT). Odbiór poczty przez radio, VARA HF, P2P i praca zdalna nie są sprawdzone, tak samo Winlink w gotowym pliku `.exe` i w paczkach dla Linuksa i Raspberry Pi.
+- **Nadawanie CW** przez keyer radia. Uwaga: nadpisuje **pamięć keyera nr 1**.
+- **FT8/FT4**: zgodność z WSJT-X i praca w eterze nie są sprawdzone.
+- **Praca zdalna**: okno serwera z prawdziwym radiem, klient z innego komputera, VPN i słabe łącze nie są sprawdzone (przy słabym łączu nadawanie FT8 może się wyłączać).
+- SSTV (odbiór) i dekoder CW były testowane na ograniczonej liczbie prawdziwych sygnałów.
 - Kamery, Safari/iOS i Firefox: niesprawdzone.
 
 ## Dane i aktualizacje
