@@ -1,6 +1,6 @@
 # Radio-Control-By-JWK
 
-Sterowanie radiami **Yaesu**, **Icom** i **Xiegu** z komputera: przez USB na miejscu albo przez sieć (VPN) z drugiego komputera i z przeglądarki. Od 1 do 3 radiów w jednym oknie, wbudowane FT8/FT4, dekoder CW, odbiór RTTY, SSTV, poczta Winlink i log łączności. Interfejs po polsku. Windows, Linux i Raspberry Pi.
+Sterowanie radiami **Yaesu**, **Icom** i **Xiegu** z komputera: przez USB na miejscu albo przez sieć (VPN) z drugiego komputera i z przeglądarki. Od 1 do 3 odbiorników radiowych w jednym oknie, wbudowane FT8/FT4, dekoder CW, odbiór RTTY, SSTV, poczta Winlink i log łączności. Interfejs po polsku. Windows, Linux i Raspberry Pi.
 
 **[⬇ Pobierz najnowszą wersję](https://github.com/sq9jwk/Radio-Control-by-JWK/releases/latest)**
 
